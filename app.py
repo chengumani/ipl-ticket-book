@@ -1,20 +1,20 @@
 
-from flask import Flask, render_template, request, redirect,flash,session,url_for
-import mysql.connector
-
+import os
+from flask import Flask, render_template, request, redirect, flash, session, url_for
+import psycopg2
 from datetime import datetime
 
 
 app = Flask(__name__)
-app.secret_key = '1234'
+app.secret_key = os.getenv("FLASK_SECRET_KEY", "1234")
 
-# MySQL connection
-db = mysql.connector.connect(
-    host="localhost",
-    user="root",
-    password="root1234",
-    database="ipl_ticket_booking"
-    
+# --- PostgreSQL connection (uses environment variables with sensible defaults) ---
+db = psycopg2.connect(
+    host=os.getenv("DB_HOST", "localhost"),
+    user=os.getenv("DB_USER", "postgres"),
+    password=os.getenv("DB_PASSWORD", "postgres"),
+    dbname=os.getenv("DB_NAME", "ipl_ticket_booking"),
+    port=int(os.getenv("DB_PORT", 5432)),
 )
 
 
