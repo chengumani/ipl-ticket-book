@@ -10,11 +10,12 @@ app.secret_key = os.getenv("FLASK_SECRET_KEY", "1234")
 
 # --- PostgreSQL connection (uses environment variables with sensible defaults) ---
 db = psycopg2.connect(
-    host=os.getenv("DB_HOST", "localhost"),
-    user=os.getenv("DB_USER", "postgres"),
-    password=os.getenv("DB_PASSWORD", "postgres"),
+    host=os.getenv("DB_HOST", "dpg-d6t3td4r85hc73f483q0-a"),
+    user=os.getenv("DB_USER", "ipl_ticket_booking_user"),
+    password=os.getenv("DB_PASSWORD", ""),
     dbname=os.getenv("DB_NAME", "ipl_ticket_booking"),
     port=int(os.getenv("DB_PORT", 5432)),
+    sslmode=os.getenv("DB_SSLMODE", "require"),
 )
 
 
